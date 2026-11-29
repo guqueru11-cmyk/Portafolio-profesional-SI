@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio | Alejandro Agudelo Querubin</title>
+
+    <style>
+        :root {
+            --bg: #0b1120;
+            --card: #111c30;
+            --accent: #38bdf8;
+            --accent2: #818cf8;
+            --text: #f1f5f9;
+            --muted: #94a3b8;
+            --border: rgba(255,255,255,0.09);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--accent);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        /* NAVBAR */
+        nav {
+            background: rgba(11,17,32,0.95);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: white;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        nav ul a {
+            color: var(--muted);
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        nav ul a:hover {
+            color: var(--accent);
+        }
+
+        /* HERO */
+        .hero {
+            padding: 100px 0 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .tag {
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            line-height: 1.15;
+            margin: 20px 0;
+        }
+
+        .hero h1 span {
+            color: var(--accent);
+        }
+
+        .hero p {
+            color: var(--muted);
+            max-width: 650px;
+            font-size: 1.05rem;
+        }
+
+        .buttons {
+            margin-top: 30px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.3s;
+            cursor: pointer;
+            border: 1px solid var(--accent);
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #08111e;
+        }
+
+        .btn-primary:hover {
+            background: #7dd3fc;
+        }
+
+        .btn-outline {
+            color: var(--accent);
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background: rgba(56,189,248,0.1);
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 75px 0;
+        }
+
+        .section-title {
+            margin-bottom: 40px;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .section-title h2 span {
+            color: var(--accent);
+        }
+
+        .section-title p {
+            color: var(--muted);
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 30px;
+            border-radius: 16px;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            border-color: rgba(56,189,248,0.4);
+            transform: translateY(-3px);
+        }
+
+        .card h3 {
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: var(--muted);
+        }
+
+        /* ABOUT */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 25px;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .skill {
+            background: rgba(56,189,248,0.10);
+            border: 1px solid rgba(56,189,248,0.25);
+            color: var(--accent);
+            padding: 8px 14px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+        }
+
+        .info-item {
+            margin-bottom: 15px;
+        }
+
+        .info-item strong {
+            color: var(--accent);
+        }
+
+        /* EXPERIENCE & EDUCATION */
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .timeline-card {
+            border-left: 3px solid var(--accent);
+            position: relative;
+        }
+
+        .date {
+            display: inline-block;
+            color: var(--accent);
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: var(--accent2);
+            margin-bottom: 12px;
+        }
+
+        /* PROJECTS */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .project-type {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-bottom: 15px;
+            color: var(--accent);
+            background: rgba(56,189,248,0.1);
+        }
+
+        /* COURSES */
+        .courses-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .doc-meta {
+            margin-top: 12px;
+            font-size: 0.92rem;
+            color: var(--text);
+        }
+
+        .doc-meta strong {
+            color: var(--accent);
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+        }
+
+        footer span {
+            color: var(--accent);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 850px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-text {
+                text-align: center;
+            }
+
+            .buttons {
+                justify-content: center;
+            }
+
+            .about-grid,
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .navbar {
+                justify-content: center;
+            }
+
+            nav ul {
+                justify-content: center;
+            }
+        }
+
+        /* PDF / PRINT */
+        @media print {
+            :root {
+                --bg: white;
+                --card: white;
+                --text: #111111;
+                --muted: #333333;
+                --accent: #1676a3;
+                --border: #dddddd;
+            }
+
+            body {
+                background: white !important;
+                color: black !important;
+                font-size: 11pt;
+            }
+
+            nav,
+            .buttons,
+            .no-print {
+                display: none !important;
+            }
+
+            section {
+                padding: 25px 0;
+            }
+
+            .hero {
+                padding: 25px 0;
+            }
+
+            .card {
+                break-inside: avoid;
+                box-shadow: none;
+            }
+
+            a {
+                color: black !important;
+            }
+
+            .skill {
+                color: black;
+                border: 1px solid #ddd;
+            }
+
+            footer {
+                color: black;
+            }
+
+            .projects-grid,
+            .about-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            body, section, .card {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <div class="container navbar">
+            <div class="logo">Alejandro<span>.</span></div>
+
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#sobre-mi">Sobre mí</a></li>
+                <li><a href="#formacion">Formación</a></li>
+                <li><a href="#experiencia">Experiencia</a></li>
+                <li><a href="#proyectos">Proyectos</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- INICIO -->
+    <header class="container hero" id="inicio">
+
+        <div class="hero-text">
+            <span class="tag">Portafolio profesional</span>
+
+            <h1>
+                Alejandro Agudelo<br>
+                <span>Querubin</span>
+            </h1>
+
+            <p>
+                Tecnólogo en Gestión Administrativa con formación en
+                Administración Tecnológica. Interesado en la gestión
+                organizacional, la mejora de procesos, la gestión documental
+                y el aprovechamiento de herramientas tecnológicas para
+                optimizar las actividades administrativas.
+            </p>
+
+            <div class="buttons">
+                <a href="#contacto" class="btn btn-primary">
+                    Contactarme
+                </a>
+
+                <button onclick="exportarPDF()" class="btn btn-outline">
+                    Exportar a PDF
+                </button>
+            </div>
+        </div>
+
+    </header>
+
+    <!-- SOBRE MI -->
+    <section id="sobre-mi">
+        <div class="container">
+
+            <div class="section-title">
+                <h2>Acerca de <span>mí</span></h2>
+                <p>Perfil profesional y capacidades</p>
+            </div>
+
+            <div class="about-grid">
+
+                <div class="card">
+                    <h3>Perfil profesional</h3>
+
+                    <p>
+                        Tecnólogo en Gestión Administrativa y formado en
+                        Administración Tecnológica, con interés en el
+                        fortalecimiento de los procesos organizacionales,
+                        la administración de información, la gestión
+                        documental y el diseño de herramientas que
+                        contribuyan a la eficiencia institucional.
+                    </p>
+
+                    <br>
+
+                    <p>
+                        Cuento con experiencia en entornos organizacionales
+                        y administrativos, en los que he tenido la
+                        oportunidad de conocer dinámicas de trabajo,
+                        procesos institucionales y actividades que
+                        requieren responsabilidad, organización,
+                        cumplimiento y disposición para aprender.
+                    </p>
+
+                    <br>
+
+                    <p>
+                        Busco continuar desarrollando mis competencias
+                        profesionales, aportar al mejoramiento continuo
+                        y fortalecer la integración entre la gestión
+                        administrativa y las tecnologías de información.
+                    </p>
+
+                    <div class="skills">
+                        <span class="skill">Gestión administrativa</span>
+                        <span class="skill">Gestión documental</span>
+                        <span class="skill">Procesos organizacionales</span>
+                        <span class="skill">Bases de datos</span>
+                        <span class="skill">Organización de información</span>
+                        <span class="skill">Mejora continua</span>
+                        <span class="skill">Herramientas digitales</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Información personal</h3>
+
+                    <div class="info-item">
+                        <strong>Nombre:</strong>
+                        <p>Alejandro Agudelo Querubin</p>
+                    </div>
+
+                    <div class="info-item">
+                        <strong>Fecha de nacimiento:</strong>
+                        <p>24 de noviembre de 2004</p>
+                    </div>
+
+                    <div class="info-item">
+                        <strong>Ubicación:</strong>
+                        <p>Bello, Antioquia, Colombia</p>
+                    </div>
+
+                    <div class="info-item">
+                        <strong>Teléfono:</strong>
+                        <p>305 334 2162</p>
+                    </div>
+
+                    <div class="info-item">
+                        <strong>Correo electrónico:</strong>
+                        <p>
+                            <a href="mailto:guqueru11@gmail.com">
+                                guqueru11@gmail.com
+                            </a>
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FORMACION -->
+    <section id="formacion">
+        <div class="container">
+
+            <div class="section-title">
+                <h2>Formación <span>académica</span></h2>
+                <p>Trayectoria educativa</p>
+            </div>
+
+            <div class="timeline">
+
+                <div class="card timeline-card">
+                    <span class="date">2025</span>
+
+                    <h3>Tecnología en Gestión Administrativa</h3>
+
+                    <p class="subtitle">
+                        Instituto Tecnológico Metropolitano (ITM)
+                    </p>
+
+                    <p>
+                        Formación orientada a la gestión de procesos
+                        administrativos, organización empresarial,
+                        manejo de información, apoyo a las actividades
+                        organizacionales y gestión de recursos.
+                    </p>
+
+                    <p>
+                        <strong>Estado:</strong> Graduado.
+                    </p>
+                </div>
+
+                <div class="card timeline-card">
+                    <span class="date">Formación universitaria</span>
+
+                    <h3>Administración Tecnológica</h3>
+
+                    <p class="subtitle">
+                        Instituto Tecnológico Metropolitano (ITM)
+                    </p>
+
+                    <p>
+                        Formación universitaria orientada a la integración
+                        de conocimientos administrativos, tecnológicos
+                        y organizacionales.
+                    </p>
+
+                    <p>
+                        <strong>Estado:</strong> Formación académica.
+                    </p>
+                </div>
+
+                <div class="card timeline-card">
+                    <span class="date">2021</span>
+
+                    <h3>Educación media</h3>
+
+                    <p>
+                        Bachillerato académico.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERIENCIA -->
+    <section id="experiencia">
+        <div class="container">
+
+            <div class="section-title">
+                <h2>Experiencia <span>profesional</span></h2>
+                <p>Experiencia laboral y organizacional</p>
+            </div>
+
+            <div class="timeline">
+
+                <div class="card timeline-card">
+                    <span class="date">
+                        21 de julio de 2026 – Actualidad
+                    </span>
+
+                    <h3>Auxiliar de Servicios Generales</h3>
+
+                    <p class="subtitle">
+                        Gobernación de Antioquia
+                    </p>
+
+                    <p>
+                        Secretaría de Salud e Inclusión Social.
+                        Dirección Administrativa y Financiera.
+                    </p>
+
+                    <p>
+                        Vinculación laboral en la Gobernación de Antioquia,
+                        desempeñando funciones en el cargo de Auxiliar
+                        de Servicios Generales.
+                    </p>
+                </div>
+
+                <div class="card timeline-card">
+                    <span class="date">
+                        1 de febrero de 2025 – 31 de julio de 2025
+                    </span>
+
+                    <h3>Aprendiz Tecnólogo</h3>
+
+                    <p class="subtitle">
+                        Comercial Nutresa S.A.S.
+                    </p>
+
+                    <p>
+                        Desarrollo de práctica empresarial mediante
+                        contrato especial de aprendizaje, en un entorno
+                        organizacional, como parte del proceso de
+                        formación tecnológica.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CURSOS -->
+    <section id="cursos">
+        <div class="container">
+
+            <div class="section-title">
+                <h2>Certificados y <span>cursos</span></h2>
+                <p>Formación complementaria, certificaciones y documentación</p>
+            </div>
+
+            <div class="courses-grid">
+
+                <div class="card timeline-card">
+                    <span class="date">20 de diciembre de 2024</span>
+
+                    <h3>Curso virtual: Estrategias de Información Científica</h3>
+
+                    <p class="subtitle">
+                        Programa de Alfabetización Informacional (ALFIN) – Institución Universitaria ITM
+                    </p>
+
+                    <p>
+                        Constancia de participación otorgada por el Departamento de Biblioteca y Extensión Cultural
+                        y la Dirección de Extensión Académica del ITM (Campus virtual ITM).
+                    </p>
+
+                    <p class="doc-meta">
+                        <strong>Duración:</strong> 20 horas &nbsp;|&nbsp;
+                        <strong>Soporte:</strong> Certificado pre-prácticas (ITM)
+                    </p>
+                </div>
+
+                <div class="card timeline-card">
+                    <span class="date">Expedición: 27 de julio de 2026</span>
+
+                    <h3>Libreta Militar – Segunda Clase</h3>
+
+                    <p class="subtitle">
+                        Fuerzas Militares de Colombia – Ejército Nacional (Dirección de Reclutamiento y Control Reservas)
+                    </p>
+
+                    <p>
+                        Documento de situación militar definida expedido por el Distrito Militar DIM24,
+                        perteneciente a la reserva (1.ª línea: 2034 / 2.ª línea: 2044 / 3.ª línea: 2054).
+                    </p>
+
+                    <p class="doc-meta">
+                        <strong>Distrito Militar:</strong> DIM24 &nbsp;|&nbsp;
+                        <strong>Código de verificación:</strong> D46CCF48AE
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PROYECTOS -->
+    <section id="proyectos">
+        <div class="container">
+
+            <div class="section-title">
+                <h2>Mis <span>proyectos</span></h2>
+                <p>Experiencias, iniciativas y objetivos profesionales</p>
+            </div>
+
+            <div class="projects-grid">
+
+                <!-- PROYECTO PASADO -->
+                <div class="card">
+                    <span class="project-type">Pasado</span>
+
+                    <h3>Experiencia de formación empresarial</h3>
+
+                    <p>
+                        Experiencia adquirida durante el proceso de
+                        práctica empresarial en Comercial Nutresa S.A.S.,
+                        que permitió fortalecer conocimientos sobre
+                        el entorno laboral, la dinámica organizacional
+                        y el desarrollo profesional.
+                    </p>
+                </div>
+
+                <!-- PROYECTO PRESENTE -->
+                <div class="card">
+                    <span class="project-type">Presente</span>
+
+                    <h3>Desarrollo y fortalecimiento profesional</h3>
+
+                    <p>
+                        Consolidación de conocimientos administrativos,
+                        fortalecimiento de habilidades organizacionales
+                        y desarrollo de competencias laborales,
+                        complementando la experiencia con formación
+                        tecnológica y universitaria.
+                    </p>
+                </div>
+
+                <!-- PROYECTO FUTURO -->
+                <div class="card">
+                    <span class="project-type">Futuro</span>
+
+                    <h3>Innovación y optimización administrativa</h3>
+
+                    <p>
+                        Desarrollar iniciativas orientadas a la
+                        automatización de procesos, la organización
+                        de bases de datos, el mejoramiento de la
+                        gestión documental y la implementación
+                        de soluciones tecnológicas aplicadas
+                        a las organizaciones.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- REDES -->
+    <section id="contacto">
+        <div class="container">
+
+            <div class="section-title">
+                <h2>Contacto y <span>redes sociales</span></h2>
+
+                <p>
+                    Conéctate conmigo y conoce más sobre mi perfil profesional.
+                </p>
+            </div>
+
+            <div class="card">
+
+                <p>
+                    <strong>Teléfono:</strong>
+                    305 334 2162
+                </p>
+
+                <p>
+                    <strong>Correo:</strong>
+                    guqueru11@gmail.com
+                </p>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>
+            &copy; 2026 <span>Alejandro Agudelo Querubin</span>.
+            Portafolio profesional.
+        </p>
+    </footer>
+
+    <!-- EXPORTAR PDF -->
+    <script>
+        function exportarPDF() {
+            window.print();
+        }
+    </script>
+
+</body>
+</html>
